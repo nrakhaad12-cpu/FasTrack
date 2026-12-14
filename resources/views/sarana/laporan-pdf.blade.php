@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Laporan Data Sarana FasTrack</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -23,7 +24,7 @@
 
         th, td {
             border: 1px solid #333;
-            padding: 7px;
+            padding: 8px;
             text-align: left;
         }
 
@@ -42,6 +43,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <h2>FASTRACK</h2>
@@ -51,17 +53,20 @@
     <table>
         <thead>
             <tr>
-                <th>No</th>
+                <th width="5%">No</th>
+                <th width="10%">ID Sarana</th>
                 <th>Nama Sarana</th>
                 <th>Jenis</th>
                 <th>Kondisi</th>
                 <th>Lokasi</th>
             </tr>
         </thead>
+
         <tbody>
             @forelse ($saranas as $index => $sarana)
                 <tr>
                     <td class="center">{{ $index + 1 }}</td>
+                    <td class="center">{{ $sarana->id }}</td>
                     <td>{{ $sarana->nama_sarana }}</td>
                     <td>{{ $sarana->jenis }}</td>
                     <td>{{ $sarana->kondisi }}</td>
@@ -69,7 +74,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" class="center">
+                    <td colspan="6" class="center">
                         Belum ada data sarana.
                     </td>
                 </tr>
@@ -83,3 +88,4 @@
 
 </body>
 </html>
+

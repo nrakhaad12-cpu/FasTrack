@@ -45,7 +45,10 @@
             margin-bottom: 45px;
         }
 
-        /* Header tabel */
+        #tabelSarana {
+            width: 100% !important;
+        }
+
         #tabelSarana thead {
             display: table-header-group !important;
         }
@@ -65,10 +68,6 @@
             color: #333333;
             vertical-align: middle;
             padding: 12px 10px;
-        }
-
-        #tabelSarana {
-            width: 100% !important;
         }
 
         .foto-sarana {
@@ -151,7 +150,7 @@
 
                 <!-- ISI DATA -->
                 <tbody>
-                    @forelse ($saranas as $index => $sarana)
+                    @foreach ($saranas as $index => $sarana)
                         <tr>
                             <!-- Nomor -->
                             <td class="text-center">
@@ -209,13 +208,7 @@
                                 {{ $sarana->lokasi }}
                             </td>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="text-center">
-                                Belum ada data sarana dan prasarana.
-                            </td>
-                        </tr>
-                    @endforelse
+                    @endforeach
                 </tbody>
 
             </table>
@@ -253,7 +246,8 @@
                 info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
                 infoEmpty: "Tidak ada data tersedia",
                 zeroRecords: "Data tidak ditemukan",
-                emptyTable: "Belum ada data sarana",
+                emptyTable: "Belum ada data sarana dan prasarana.",
+
                 paginate: {
                     first: "Pertama",
                     last: "Terakhir",
@@ -275,5 +269,6 @@
 
 </body>
 </html>
+
 
 

@@ -141,6 +141,17 @@ public function dashboard()
     ));
 }
 
+public function image($path)
+{
+    $disk = Storage::disk('public');
+
+    if (!$disk->exists($path)) {
+        abort(404);
+    }
+
+    return $disk->response($path);
+}
+
 }
 
 

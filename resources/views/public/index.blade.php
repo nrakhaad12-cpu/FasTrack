@@ -4,88 +4,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FasTrack | Data Sarana dan Prasarana</title>
+    <title>FasTrack - Sistem Informasi Sarana dan Prasarana</title>
 
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- DataTables Bootstrap 5 -->
     <link href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
 
     <style>
         body {
             background: #f4f7fb;
             font-family: Arial, sans-serif;
-            margin: 0;
+            color: #263445;
         }
 
         .navbar {
-            background: #12345a;
+            background: #123b68;
         }
 
         .navbar-brand {
-            color: white !important;
-            font-size: 24px;
             font-weight: bold;
+            letter-spacing: .5px;
         }
 
         .hero {
-            background: linear-gradient(120deg, #12345a, #2471a3);
+            background: linear-gradient(120deg, #123b68, #2476b9);
             color: white;
-            padding: 55px 20px;
-            text-align: center;
+            padding: 65px 20px;
+            border-radius: 0 0 25px 25px;
+        }
+
+        .hero h1 {
+            font-weight: 700;
         }
 
         .content-card {
             background: white;
+            border-radius: 15px;
             padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,.06);
-            margin-top: 30px;
-            margin-bottom: 45px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
         }
 
-        #tabelSarana {
-            width: 100% !important;
-        }
-
-        #tabelSarana thead {
-            display: table-header-group !important;
-        }
-
-        #tabelSarana thead th {
-            background-color: #12345a !important;
-            color: #ffffff !important;
-            font-weight: bold;
-            text-align: center;
-            vertical-align: middle;
+        .table thead th {
+            background: #123b68;
+            color: white;
             white-space: nowrap;
-            padding: 14px 10px;
-            border: 1px solid #dee2e6;
         }
 
-        #tabelSarana tbody td {
-            color: #333333;
-            vertical-align: middle;
-            padding: 12px 10px;
-        }
-
-        .foto-sarana {
-            width: 75px;
-            height: 60px;
+        .sarana-image {
+            width: 85px;
+            height: 65px;
             object-fit: cover;
-            border-radius: 6px;
+            border-radius: 8px;
         }
 
-        .table-responsive {
-            width: 100%;
-            overflow-x: auto;
+        .no-image {
+            width: 85px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e9eef5;
+            color: #718096;
+            border-radius: 8px;
+            font-size: 11px;
         }
 
         footer {
-            background: #12345a;
+            background: #123b68;
             color: white;
-            text-align: center;
+            margin-top: 60px;
             padding: 20px;
         }
     </style>
@@ -93,52 +79,45 @@
 
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg">
+<nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
         <a class="navbar-brand" href="{{ route('public.sarana') }}">
             FasTrack
         </a>
 
-        <div class="ms-auto">
-            <a href="{{ route('login') }}" class="btn btn-outline-light">
-                Login Admin
-            </a>
-        </div>
+        <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">
+            Login Administrator
+        </a>
     </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
+<section class="hero text-center">
     <div class="container">
-        <h1 class="fw-bold">FasTrack</h1>
-
-        <h4>Sistem Informasi Pendataan Sarana dan Prasarana</h4>
-
+        <h1>FasTrack</h1>
+        <h4 class="mt-3">Sistem Informasi Pendataan Sarana dan Prasarana</h4>
         <p class="mt-3 mb-0">
-            Informasi data sarana dan prasarana secara terstruktur dan transparan.
+            Informasi data sarana dan prasarana secara mudah,
+            terstruktur, dan transparan.
         </p>
     </div>
 </section>
 
-<!-- KONTEN -->
-<div class="container">
+<main class="container my-5">
+
     <div class="content-card">
 
-        <h3 class="fw-bold mb-2">Data Sarana dan Prasarana</h3>
-
-        <p class="text-muted mb-4">
-            Berikut merupakan daftar sarana dan prasarana yang tersedia.
-        </p>
+        <div class="mb-4">
+            <h3 class="fw-bold">Data Sarana dan Prasarana</h3>
+            <p class="text-muted mb-0">
+                Daftar informasi sarana dan prasarana yang telah terdaftar.
+            </p>
+        </div>
 
         <div class="table-responsive">
-            <table id="tabelSarana"
-                   class="table table-bordered table-hover table-striped w-100">
+            <table id="tabelSarana" class="table table-bordered table-striped table-hover align-middle w-100">
 
-                <!-- JUDUL KOLOM -->
                 <thead>
                     <tr>
-                        <th>No</th>
                         <th>ID Sarana</th>
                         <th>Gambar</th>
                         <th>Nama Sarana</th>
@@ -148,65 +127,44 @@
                     </tr>
                 </thead>
 
-                <!-- ISI DATA -->
                 <tbody>
-                    @foreach ($saranas as $index => $sarana)
+                    @foreach ($saranas as $sarana)
                         <tr>
-                            <!-- Nomor -->
-                            <td class="text-center">
-                                {{ $index + 1 }}
-                            </td>
+                            <td>{{ $sarana->id }}</td>
 
-                            <!-- ID Sarana -->
-                            <td class="text-center fw-bold">
-                                {{ $sarana->id }}
-                            </td>
-
-                            <!-- Gambar -->
-                            <td class="text-center">
+                            <td>
                                 @if ($sarana->gambar)
                                     <img
-                                        src="{{ asset('storage/' . $sarana->gambar) }}"
-                                        alt="Gambar {{ $sarana->nama_sarana }}"
-                                        class="foto-sarana">
+                                        src="{{ route('sarana.image', ['path' => $sarana->gambar]) }}"
+                                        alt="{{ $sarana->nama_sarana }}"
+                                        class="sarana-image"
+                                        loading="lazy"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                    >
+                                    <div class="no-image" style="display:none;">
+                                        Gambar tidak tersedia
+                                    </div>
                                 @else
-                                    <span class="text-muted">
+                                    <div class="no-image">
                                         Tidak ada gambar
-                                    </span>
+                                    </div>
                                 @endif
                             </td>
 
-                            <!-- Nama Sarana -->
-                            <td>
-                                {{ $sarana->nama_sarana }}
-                            </td>
+                            <td>{{ $sarana->nama_sarana }}</td>
+                            <td>{{ $sarana->jenis }}</td>
 
-                            <!-- Jenis -->
                             <td>
-                                {{ $sarana->jenis }}
-                            </td>
-
-                            <!-- Kondisi -->
-                            <td class="text-center">
                                 @if ($sarana->kondisi == 'Baik')
-                                    <span class="badge bg-success">
-                                        Baik
-                                    </span>
+                                    <span class="badge bg-success">Baik</span>
                                 @elseif ($sarana->kondisi == 'Rusak Ringan')
-                                    <span class="badge bg-warning text-dark">
-                                        Rusak Ringan
-                                    </span>
+                                    <span class="badge bg-warning text-dark">Rusak Ringan</span>
                                 @else
-                                    <span class="badge bg-danger">
-                                        Rusak Berat
-                                    </span>
+                                    <span class="badge bg-danger">Rusak Berat</span>
                                 @endif
                             </td>
 
-                            <!-- Lokasi -->
-                            <td>
-                                {{ $sarana->lokasi }}
-                            </td>
+                            <td>{{ $sarana->lokasi }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -215,60 +173,50 @@
         </div>
 
     </div>
-</div>
 
-<!-- FOOTER -->
-<footer>
-    &copy; {{ date('Y') }} FasTrack — Universitas Pamulang
+</main>
+
+<footer class="text-center">
+    <div class="container">
+        <p class="mb-1 fw-bold">FasTrack</p>
+        <small>
+            Sistem Informasi Pendataan Sarana dan Prasarana
+            &copy; {{ date('Y') }}
+        </small>
+    </div>
 </footer>
 
-<!-- JAVASCRIPT -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
 <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
-
 <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
 
 <script>
     $(document).ready(function () {
-
         $('#tabelSarana').DataTable({
+            responsive: true,
             pageLength: 10,
-            ordering: true,
-            autoWidth: false,
-            scrollX: true,
-
             language: {
                 search: "Cari:",
                 lengthMenu: "Tampilkan _MENU_ data",
                 info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
                 infoEmpty: "Tidak ada data tersedia",
                 zeroRecords: "Data tidak ditemukan",
-                emptyTable: "Belum ada data sarana dan prasarana.",
-
+                emptyTable: "Belum ada data sarana",
                 paginate: {
                     first: "Pertama",
                     last: "Terakhir",
-                    next: "Selanjutnya",
+                    next: "Berikutnya",
                     previous: "Sebelumnya"
                 }
-            },
-
-            columnDefs: [
-                {
-                    targets: [0, 1, 2, 5],
-                    className: 'text-center'
-                }
-            ]
+            }
         });
-
     });
 </script>
 
 </body>
 </html>
+
 
 
 

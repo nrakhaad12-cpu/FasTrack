@@ -12,6 +12,7 @@
         body {
             background: #f4f7fb;
             font-family: Arial, sans-serif;
+            color: #263445;
         }
 
         .navbar {
@@ -41,6 +42,7 @@
             color: white;
             text-align: center;
             vertical-align: middle;
+            white-space: nowrap;
         }
 
         .table td {
@@ -52,6 +54,20 @@
             height: 60px;
             object-fit: cover;
             border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        .no-image {
+            width: 75px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e9eef5;
+            color: #718096;
+            border-radius: 6px;
+            font-size: 10px;
+            text-align: center;
         }
 
         .footer {
@@ -111,7 +127,8 @@
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show">
                 {{ session('success') }}
-                <button type="button" class="btn-close"
+                <button type="button"
+                        class="btn-close"
                         data-bs-dismiss="alert"></button>
             </div>
         @endif
@@ -128,7 +145,7 @@
         @endif
 
         <div class="table-responsive">
-            <table class="table table-bordered table-hover">
+            <table class="table table-bordered table-hover align-middle">
                 <thead>
                     <tr>
                         <th>No</th>
@@ -156,15 +173,24 @@
                             <td class="text-center">
                                 @if ($sarana->gambar)
                                     <img
-                                        src="{{ asset('storage/' . $sarana->gambar) }}"
+                                        src="{{ route('sarana.image', ['path' => $sarana->gambar]) }}"
                                         alt="Gambar {{ $sarana->nama_sarana }}"
-                                        class="foto-sarana">
+                                        class="foto-sarana"
+                                        loading="lazy"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                                    <div class="no-image" style="display:none;">
+                                        Gambar tidak tersedia
+                                    </div>
                                 @else
-                                    <span class="text-muted">Tidak ada gambar</span>
+                                    <div class="no-image">
+                                        Tidak ada gambar
+                                    </div>
                                 @endif
                             </td>
 
                             <td>{{ $sarana->nama_sarana }}</td>
+
                             <td>{{ $sarana->jenis }}</td>
 
                             <td class="text-center">
@@ -184,7 +210,8 @@
                             <td>{{ $sarana->lokasi }}</td>
 
                             <td class="text-center">
-                                <div class="d-flex justify-content-center gap-2">
+                                <div class="d-flex justify-content-center gap-2 flex-wrap">
+
                                     <a href="{{ route('sarana.edit', $sarana->id) }}"
                                        class="btn btn-warning btn-sm">
                                         Edit
@@ -203,9 +230,11 @@
                                             Hapus
                                         </button>
                                     </form>
+
                                 </div>
                             </td>
                         </tr>
+
                     @empty
                         <tr>
                             <td colspan="8" class="text-center py-4">
@@ -233,4 +262,5 @@
 
 </body>
 </html>
+
 

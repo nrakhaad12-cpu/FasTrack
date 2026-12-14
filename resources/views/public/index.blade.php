@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -43,9 +42,13 @@
             box-shadow: 0 5px 20px rgba(0,0,0,.06);
         }
 
-        .table thead th {
-            background: #123b68;
-            color: white;
+        #tabelSarana thead {
+            display: table-header-group !important;
+        }
+
+        #tabelSarana thead th {
+            background: #123b68 !important;
+            color: white !important;
             white-space: nowrap;
         }
 
@@ -81,11 +84,11 @@
 
 <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
-        <a class="navbar-brand" href="{{ route('public.sarana') }}">
+        <a class="navbar-brand" href="/">
             FasTrack
         </a>
 
-        <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">
+        <a href="/login" class="btn btn-outline-light btn-sm">
             Login Administrator
         </a>
     </div>
@@ -103,7 +106,6 @@
 </section>
 
 <main class="container my-5">
-
     <div class="content-card">
 
         <div class="mb-4">
@@ -114,7 +116,8 @@
         </div>
 
         <div class="table-responsive">
-            <table id="tabelSarana" class="table table-bordered table-striped table-hover align-middle w-100">
+            <table id="tabelSarana"
+                class="table table-bordered table-striped table-hover align-middle w-100">
 
                 <thead>
                     <tr>
@@ -131,7 +134,6 @@
                     @foreach ($saranas as $sarana)
                         <tr>
                             <td>{{ $sarana->id }}</td>
-
                             <td>
                                 @if ($sarana->gambar)
                                     <img
@@ -153,7 +155,6 @@
 
                             <td>{{ $sarana->nama_sarana }}</td>
                             <td>{{ $sarana->jenis }}</td>
-
                             <td>
                                 @if ($sarana->kondisi == 'Baik')
                                     <span class="badge bg-success">Baik</span>
@@ -163,7 +164,6 @@
                                     <span class="badge bg-danger">Rusak Berat</span>
                                 @endif
                             </td>
-
                             <td>{{ $sarana->lokasi }}</td>
                         </tr>
                     @endforeach
@@ -171,9 +171,7 @@
 
             </table>
         </div>
-
     </div>
-
 </main>
 
 <footer class="text-center">
@@ -194,7 +192,6 @@
 <script>
     $(document).ready(function () {
         $('#tabelSarana').DataTable({
-            responsive: true,
             pageLength: 10,
             language: {
                 search: "Cari:",
@@ -216,6 +213,7 @@
 
 </body>
 </html>
+
 
 
 

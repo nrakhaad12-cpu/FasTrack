@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -14,8 +15,9 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Administrator FasTrack',
                 'email' => 'admin@fastrack.local',
-                'password' => 'FasTrack2026!',
+                'password' => Hash::make('FasTrack2026!'),
             ]
         );
     }
 }
+
